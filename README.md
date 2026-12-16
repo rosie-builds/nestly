@@ -1,2 +1,26 @@
-# nestly
-NESTLY — cleaning and pet-care company PWA: English by default with a full Arabic RTL switch (El Messiri). Under construction.
+# NESTLY
+
+تطبيق ويب لشركة تنظيف منازل ورعاية حيوانات: خدمات، باقات، حجز موعد، وآراء العملاء. إنجليزي افتراضي مع تبديل عربي كامل بخط المصيري.
+
+A cleaning and pet-care company PWA: services, packages, booking and reviews. English by default, full Arabic RTL switch.
+
+> **الحالة: تحت البناء** — الشاشات جاهزة للمراجعة، والكود لسه بيتكتب. الريبو هيتحدّث بالكود وصور الشاشات أول ما البناء يخلص.
+
+<p align="center">
+  <img src="docs/hero.jpg" alt="شاشة التصميم" width="860" />
+</p>
+
+## الشاشات
+
+- **الرئيسية** — الخدمات، ليه إحنا، وآراء العملاء.
+- **الخدمات** — تنظيف المنازل ورعاية الحيوانات بأسعار ومدة.
+- **الحجز** — اختيار الخدمة والموعد والعنوان.
+- **حسابي** — الحجوزات والفواتير.
+
+## التقنية
+
+React + Vite PWA — إنجليزي افتراضي + عربي RTL كامل، وبيانات تجريبية (بدون باك إند).
+
+---
+
+**صاحب المشروع:** Mohamed Ghannem · مشروع من دفعة ١٥ متجر وموقع (ديسمبر ٢٠٢٦).
