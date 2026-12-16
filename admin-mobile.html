@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCDAD4;font-family:'Manrope','El Messiri',sans-serif}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;background:#F5F2EA;color:#0B3B2C;isolation:isolate}
+.sbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:13px;font-weight:800}
+.sbar .icons{display:flex;gap:5px;align-items:center}
+.sbar i{display:block;background:currentColor;border-radius:1px}
+.bar4{width:17px;height:10px;border-radius:2.5px;border:1.5px solid currentColor;background:none;position:relative}
+.bar4::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+.sig{width:16px;height:11px;background:none!important;position:relative}
+.sig::before{content:"";position:absolute;left:0;bottom:0;width:3px;height:4px;background:currentColor;border-radius:1px;box-shadow:4.5px 0 0 currentColor,9px 0 0 currentColor,13.5px 0 0 currentColor}
+.sig::after{content:"";position:absolute;left:0;bottom:0;width:3px;height:7px;background:currentColor;border-radius:1px;box-shadow:4.5px 0 0 currentColor,9px 0 0 currentColor}
+
+.apphead{display:flex;align-items:center;justify-content:space-between;padding:2px 20px 0}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:#12795B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.brand b{font-family:'Bricolage Grotesque','El Messiri',sans-serif;font-size:14px;letter-spacing:-.01em;display:block;line-height:1}
+.brand small{font-size:8.5px;font-weight:800;color:#7C8A83;letter-spacing:.06em}
+.av{width:32px;height:32px;border-radius:999px;background:#0B3B2C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
+
+.title{padding:16px 20px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.title h1{font-family:'El Messiri',serif;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.title .cnt{font-size:10.5px;font-weight:800;color:#7C8A83;padding-bottom:4px}
+
+.search{margin:12px 20px 0;height:42px;background:#fff;border:1px solid #E2DED2;border-radius:13px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:11.5px;font-weight:700;color:#8D9A94}
+.search svg{width:15px;height:15px;stroke:#7C8A83;fill:none;stroke-width:1.9;flex:0 0 auto}
+
+.chips{display:flex;gap:7px;padding:12px 20px 0;overflow:hidden}
+.chip{height:31px;padding:0 11px;border-radius:999px;border:1px solid #E2DED2;background:#fff;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#7C8A83;white-space:nowrap;flex:0 0 auto}
+.chip b{font-size:9.5px;opacity:.8}
+.chip.on{background:#0B3B2C;border-color:#0B3B2C;color:#fff}
+
+.list{padding:12px 20px 0;display:flex;flex-direction:column;gap:10px}
+.ocard{background:#fff;border:1px solid #E7E2D6;border-radius:16px;padding:12px 13px;box-shadow:0 6px 16px rgba(11,59,44,.05)}
+.ocard .r1{display:flex;align-items:center;justify-content:space-between}
+.oid{font-size:11px;font-weight:800;letter-spacing:.02em;color:#0B3B2C}
+.badge{font-size:9px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.b-run{background:#FDF0DA;color:#8A5B12}
+.b-ok{background:#DFF3E8;color:#0B3B2C}
+.b-wait{background:#E9EEF7;color:#2F4C7A}
+.b-can{background:#F6E4E0;color:#9B3A22}
+.ocard .cl{margin-top:9px;display:flex;align-items:center;gap:8px}
+.ocard .cl .n{font-size:12.5px;font-weight:800}
+.ocard .cl .ph{font-size:10px;font-weight:700;color:#8D9A94;direction:ltr}
+.ocard .svc{font-size:10.5px;font-weight:700;color:#7C8A83;margin-top:5px;line-height:1.5}
+.ocard .r3{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid #F0ECE2}
+.ocard .dt{font-size:10px;font-weight:800;color:#8D9A94}
+.ocard .tot{font-family:'El Messiri',serif;font-size:14px;font-weight:700}
+.ocard .tot em{font-style:normal;font-family:'Manrope','El Messiri',sans-serif;font-size:9.5px;font-weight:800;color:#8D9A94}
+.ocard .go{display:flex;align-items:center;gap:6px}
+.ocard .go svg{width:13px;height:13px;stroke:#B9C4BF;fill:none;stroke-width:2}
+
+.hint{margin:12px 20px 0;background:#DFF3E8;border-radius:13px;padding:10px 12px;font-size:10px;line-height:1.6;font-weight:700;color:#0B3B2C;display:flex;gap:8px;align-items:flex-start}
+.hint svg{width:14px;height:14px;stroke:#12795B;fill:none;stroke-width:1.9;flex:0 0 auto;margin-top:1px}
+
+.tabbar{position:absolute;left:16px;right:16px;bottom:15px;height:64px;background:#fff;border:1px solid #E7E2D6;border-radius:999px;box-shadow:0 12px 30px rgba(11,59,44,.16),0 2px 6px rgba(11,59,44,.06);display:flex;align-items:center;justify-content:space-between;padding:0 9px}
+.tabbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;width:46px;border-radius:999px;font-size:10px;font-weight:800;color:#9AA8A2;text-decoration:none;flex:0 0 auto}
+.tabbar a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.tabbar a span{display:none}
+.tabbar a.on{width:auto;padding:0 17px;background:#12795B;color:#fff;box-shadow:0 6px 14px rgba(18,121,91,.3)}
+.tabbar a.on span{display:inline;font-family:'El Messiri',serif;font-size:11.5px;font-weight:700}
+.list{padding-bottom:104px}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="sbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0B3B2C"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0B3B2C"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0B3B2C"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0B3B2C"/></svg><svg width="23" height="11" viewBox="0 0 23 11" fill="none"><rect x="0.75" y="0.75" width="18" height="9.5" rx="2.6" stroke="#0B3B2C" stroke-width="1.5"/><rect x="2.5" y="2.5" width="13" height="6" rx="1.2" fill="#0B3B2C"/><path d="M20.5 4v3c1-.3 1.5-.9 1.5-1.5S21.5 4.3 20.5 4z" fill="#0B3B2C"/></svg></div></div>
+
+  <div class="apphead">
+    <div class="brand"><div class="dot">N</div><div><b>NESTLY</b><small>لوحة التحكم</small></div></div>
+    <div class="av">م</div>
+  </div>
+
+  <div class="title"><h1>الأوردرات</h1><div class="cnt">37 أوردر</div></div>
+
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>ابحث برقم الأوردر أو اسم العميل</div>
+
+  <div class="chips">
+    <div class="chip on">الكل <b>37</b></div>
+    <div class="chip">مكتمل <b>21</b></div>
+    <div class="chip">قيد التنفيذ <b>9</b></div>
+    <div class="chip">بانتظار الدفع <b>5</b></div>
+  </div>
+
+  <div class="list">
+    <div class="ocard">
+      <div class="r1"><span class="oid">NV-2481</span><span class="badge b-run">قيد التنفيذ</span></div>
+      <div class="cl"><span class="n">منة حسن</span><span class="ph">+20 100 442 7719</span></div>
+      <div class="svc">تنظيف عميق · 2 غرفة + رعاية قطة</div>
+      <div class="r3"><span class="dt">16 ديسمبر · 9:00 ص</span>
+        <div class="go"><span class="tot">1,790 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+
+    <div class="ocard">
+      <div class="r1"><span class="oid">NV-2480</span><span class="badge b-ok">مكتمل</span></div>
+      <div class="cl"><span class="n">أحمد سامي</span><span class="ph">+20 101 330 8821</span></div>
+      <div class="svc">تنظيف قياسي · 3 غرف + جلسة عناية</div>
+      <div class="r3"><span class="dt">16 ديسمبر · 8:00 ص</span>
+        <div class="go"><span class="tot">2,340 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+
+    <div class="ocard">
+      <div class="r1"><span class="oid">NV-2479</span><span class="badge b-ok">مكتمل</span></div>
+      <div class="cl"><span class="n">سلمى فؤاد</span><span class="ph">+20 102 774 1190</span></div>
+      <div class="svc">رعاية حيوانات · نصف يوم</div>
+      <div class="r3"><span class="dt">15 ديسمبر · 2:00 م</span>
+        <div class="go"><span class="tot">650 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+
+    <div class="ocard">
+      <div class="r1"><span class="oid">NV-2478</span><span class="badge b-wait">بانتظار الدفع</span></div>
+      <div class="cl"><span class="n">كريم الشاذلي</span><span class="ph">+20 106 220 4417</span></div>
+      <div class="svc">تنظيف عميق · 4 غرف</div>
+      <div class="r3"><span class="dt">15 ديسمبر · 11:00 ص</span>
+        <div class="go"><span class="tot">1,290 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+
+    <div class="ocard">
+      <div class="r1"><span class="oid">NV-2477</span><span class="badge b-ok">مكتمل</span></div>
+      <div class="cl"><span class="n">دينا عادل</span><span class="ph">+20 109 118 3320</span></div>
+      <div class="svc">تنظيف قياسي · 2 غرفة</div>
+      <div class="r3"><span class="dt">15 ديسمبر · 9:30 ص</span>
+        <div class="go"><span class="tot">890 <em>ج.م</em></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+    </div>
+  </div>
+
+
+
+  <div class="tabbar">
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M3 11.5l9-8 9 8"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg><span>نظرة عامة</span></a>
+    <a href="#" class="on"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h9"/></svg><span>الأوردرات</span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M3.5 8.5L12 4.5l8.5 4-8.5 4-8.5-4z"/><path d="M3.5 8.5v7L12 19.5l8.5-4v-7"/></svg><span>المنتجات</span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0114 0"/></svg><span>العملاء</span></a>
+  </div>
+</div>
+</body>
+</html>

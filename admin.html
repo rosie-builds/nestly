@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#DCDAD4}
+.app{width:1440px;height:900px;display:flex;overflow:hidden;background:#F5F2EA;color:#0B3B2C;position:relative;font-family:'Manrope','El Messiri',sans-serif}
+.app+.app{border-top:2px solid #CFCCC4}
+.side{width:252px;flex:0 0 252px;background:#0B3B2C;color:#EAF3EE;padding:20px 16px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 22px}
+.brand .dot{width:32px;height:32px;border-radius:12px;background:#12795B;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;font-family:'Manrope','El Messiri',sans-serif}
+.brand b{font-family:'Bricolage Grotesque','El Messiri',sans-serif;font-size:16px;letter-spacing:-.01em;display:block}
+.brand small{display:block;font-size:9.5px;letter-spacing:.1em;opacity:.55;margin-top:4px;font-weight:700}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:700;color:inherit;text-decoration:none;opacity:.7}
+.nav a.on{background:#12795B;opacity:1;color:#fff}
+.nav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;flex:0 0 auto}
+.nav .sec{font-size:9px;letter-spacing:.18em;opacity:.4;margin:20px 12px 8px;font-weight:800}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:rgba(255,255,255,.08)}
+.me .av{width:32px;height:32px;border-radius:999px;background:#12795B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.me b{font-size:12px;display:block}
+.me small{font-size:9.5px;opacity:.6;font-weight:700}
+.main{flex:1;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.top{display:flex;align-items:flex-end;justify-content:space-between}
+.top h1{font-family:'El Messiri',serif;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.top .sub{font-size:11px;color:#7C8A83;margin-top:5px;font-weight:700}
+.tools{display:flex;gap:8px;align-items:center}
+.chipbox{height:36px;border:1px solid #E2DED2;background:#FFFFFF;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:11px;font-weight:800;color:#7C8A83}
+.chipbox.dark{background:#0B3B2C;color:#fff;border-color:#0B3B2C}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;padding:13px 15px;box-shadow:0 8px 22px rgba(11,59,44,.06)}
+.kpi .k{font-size:10.5px;font-weight:800;color:#7C8A83;display:flex;align-items:center;justify-content:space-between}
+.kpi .v{font-family:'El Messiri',serif;font-size:23px;font-weight:700;margin-top:7px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.kpi .v em{font-style:normal;font-size:11px;color:#7C8A83;font-family:'Manrope','El Messiri',sans-serif;font-weight:700}
+.kpi .d{font-size:10px;font-weight:800;margin-top:7px}
+.up{color:#12795B}.down{color:#C0492B}
+.row{display:grid;grid-template-columns:1fr 348px;gap:12px;min-height:0}
+.card{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;box-shadow:0 8px 22px rgba(11,59,44,.06);padding:13px 15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card h3{font-family:'El Messiri',serif;font-size:14.5px;font-weight:700}
+.card .hd span{font-size:10px;color:#7C8A83;font-weight:800}
+table{width:100%;border-collapse:collapse}
+th{font-size:9.5px;text-align:right;color:#7C8A83;font-weight:800;padding:7px 6px;border-bottom:1px solid #E2DED2;letter-spacing:.04em}
+td{font-size:11px;padding:8px 6px;border-bottom:1px solid #EFEBE1;font-weight:700}
+tr:last-child td{border-bottom:0}
+td.n{font-family:'Manrope','El Messiri',sans-serif;font-weight:800;letter-spacing:.02em}
+.badge{font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:999px;display:inline-block;white-space:nowrap}
+.b-ok{background:#DFF3E8;color:#0B3B2C}
+.b-run{background:#FDF0DA;color:#8A5B12}
+.b-wait{background:#E9EEF7;color:#2F4C7A}
+.b-can{background:#F6E4E0;color:#9B3A22}
+.low{display:flex;flex-direction:column;gap:9px}
+.low .it{display:flex;align-items:center;gap:10px}
+.low .bar{flex:1;min-width:0}
+.low .nm{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.low .track{height:6px;border-radius:999px;background:#EFEBE1;margin-top:6px;position:relative}
+.low .fill{height:100%;border-radius:999px;background:#12795B}
+.low .mark{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#E2DED2}
+.low .fill.lowq{background:#C0492B}
+.low .q{font-size:10px;font-weight:800;color:#7C8A83;white-space:nowrap}
+.obar{display:flex;align-items:center;gap:8px}
+.search{flex:1;height:34px;border:1px solid #E2DED2;background:#FFFFFF;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 11px;font-size:11px;color:#7C8A83;font-weight:700}
+.tab{height:34px;padding:0 11px;border-radius:12px;border:1px solid #E2DED2;font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:6px;background:#FFFFFF;color:#7C8A83}
+.tab.on{background:#0B3B2C;color:#fff;border-color:#0B3B2C}
+.tab b{font-size:10px;opacity:.75}
+.olist .card table{height:100%}
+td{vertical-align:middle}
+.olist{display:grid;grid-template-columns:1fr 348px;gap:12px;flex:1;min-height:0}
+.drawer{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 22px rgba(11,59,44,.06)}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between}
+.drawer .dh b{font-family:'El Messiri',serif;font-size:15px}
+.kv{display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px dashed #EFEBE1;font-weight:700}
+.kv span{color:#7C8A83;font-weight:800}
+.items{border:1px solid #EFEBE1;border-radius:12px;overflow:hidden}
+.items .ir{display:flex;justify-content:space-between;font-size:10.5px;padding:7px 9px;border-bottom:1px solid #EFEBE1;font-weight:700}
+.items .ir:last-child{border-bottom:0}
+.tot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #E2DED2}
+.tot b{font-family:'El Messiri',serif;font-size:17px}
+.note{font-size:10.5px;line-height:1.6;color:#7C8A83;background:#DFF3E8;border-radius:12px;padding:9px 10px;font-weight:700}
+
+.screenhead{display:flex;align-items:flex-end;justify-content:space-between}
+.btn{height:36px;padding:0 15px;border-radius:12px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px;border:1px solid #E2DED2;background:#FFFFFF;color:#0B3B2C}
+.btn.pri{background:#12795B;border-color:#12795B;color:#fff}
+.btn.gh{background:transparent;color:#7C8A83}
+.cols{display:grid;grid-template-columns:1fr 362px;gap:12px;flex:1;min-height:0}
+.form{display:flex;flex-direction:column;gap:11px;min-height:0;overflow:hidden}
+.fc{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;box-shadow:0 8px 22px rgba(11,59,44,.06);padding:13px 15px}
+.fc .fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.fc h3{font-family:'El Messiri',serif;font-size:13.5px;font-weight:700}
+.fc .fh span{font-size:9.5px;color:#7C8A83;font-weight:800}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fld label{display:block;font-size:9.5px;font-weight:800;color:#7C8A83;margin-bottom:5px;letter-spacing:.02em}
+.inp{height:37px;border:1px solid #E2DED2;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 11px;font-size:11px;font-weight:700;background:#FFFFFF}
+.inp .car{margin-right:auto;opacity:.45;font-size:9px}
+.inp.ta{height:60px;align-items:flex-start;padding:9px 11px;line-height:1.55;color:#A2A8AC;font-weight:700;font-size:10.5px}
+.inp.fcs{border-color:#12795B;box-shadow:0 0 0 3px #DFF3E8}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{height:28px;padding:0 11px;border-radius:12px;border:1px solid #E2DED2;font-size:10px;font-weight:800;color:#7C8A83;display:flex;align-items:center}
+.pill.on{background:#0B3B2C;border-color:#0B3B2C;color:#fff}
+.pill.dash{border-style:dashed}
+.ups{display:flex;gap:9px}
+.upslot{width:106px;height:106px;border-radius:12px;border:1.5px dashed #E2DED2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#B9BEC2;font-size:9px;font-weight:800;position:relative}
+.upslot.main{border-color:#12795B;border-style:solid;background:#DFF3E8;color:#12795B}
+.upslot .rt{position:absolute;top:7px;right:7px;background:#12795B;color:#fff;font-size:8px;font-weight:800;padding:3px 6px;border-radius:999px}
+.sw{width:36px;height:20px;border-radius:999px;background:#12795B;position:relative;flex:0 0 auto}
+.sw i{position:absolute;top:2.5px;left:2.5px;width:15px;height:15px;border-radius:999px;background:#fff}
+.strip{display:flex;align-items:center;justify-content:space-between;background:#DFF3E8;border-radius:12px;padding:9px 11px;font-size:10px;font-weight:800;margin-top:10px}
+.strip .sl{display:flex;align-items:center;gap:7px}
+.rail{display:flex;flex-direction:column;gap:11px;min-height:0}
+.pcard{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(11,59,44,.06)}
+.pcard .im{height:146px;background:linear-gradient(135deg,#DFF3E8,#FFFFFF 70%);display:flex;align-items:center;justify-content:center;color:#12795B;position:relative;border-bottom:1px solid #EFEBE1}
+.pcard .im .bd{position:absolute;top:9px;right:9px;background:#12795B;color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:999px}
+.pcard .bdy{padding:11px 13px}
+.pcard .nm{font-family:'El Messiri',serif;font-size:13px;font-weight:700;line-height:1.4}
+.pcard .sb{font-size:9.5px;color:#7C8A83;font-weight:800;margin-top:4px}
+.pcard .pr{display:flex;align-items:baseline;gap:7px;margin-top:9px}
+.pcard .pr b{font-family:'El Messiri',serif;font-size:16px}
+.pcard .pr s{font-size:10px;color:#7C8A83;font-weight:800}
+.pcard .cta{margin-top:10px;height:34px;border-radius:12px;background:#12795B;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800}
+.chk i{width:15px;height:15px;border-radius:999px;background:#DFF3E8;color:#0B3B2C;display:flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;flex:0 0 auto}
+.chk.warn i{background:#FDF0DA;color:#8A5B12}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cn{background:#FFFFFF;border:1px solid #E2DED2;border-radius:18px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 22px rgba(11,59,44,.06)}
+.cn .lb{font-size:10.5px;font-weight:800;color:#7C8A83}
+.cn .vl{font-family:'El Messiri',serif;font-size:24px;font-weight:700;margin-top:6px;display:flex;align-items:baseline;gap:6px}
+.cn .vl em{font-style:normal;font-family:'Manrope','El Messiri',sans-serif;font-size:10px;font-weight:800;color:#7C8A83}
+.cn .ic{width:38px;height:38px;border-radius:12px;background:#DFF3E8;color:#12795B;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.cn .ic.rd{background:#F6E4E0;color:#9B3A22}
+.thumb{width:34px;height:34px;border-radius:12px;background:#DFF3E8;color:#12795B;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pnm{display:flex;align-items:center;gap:9px}
+.pnm .t b{font-size:11px;display:block}
+.pnm .t small{font-size:9px;color:#7C8A83;font-weight:800;letter-spacing:.03em}
+.left{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800}
+.left .tr{width:60px;height:5px;border-radius:999px;background:#EFEBE1;overflow:hidden;flex:0 0 auto}
+.left .tr i{display:block;height:100%;background:#12795B;border-radius:999px}
+.left .tr i.hot{background:#C0492B}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.abtn{height:28px;padding:0 10px;border-radius:12px;font-size:9.5px;font-weight:800;display:flex;align-items:center;gap:5px;border:1px solid #E2DED2;background:#FFFFFF;color:#0B3B2C}
+.abtn.rest{border-color:#12795B;color:#12795B;background:#DFF3E8}
+.abtn.dl{color:#C0492B;border-color:transparent;background:transparent}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#7C8A83}
+.src svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;flex:0 0 auto}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.nearrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #EFEBE1}
+.nearrow:last-child{border-bottom:0}
+.nearrow b{font-size:11px;display:block}
+.nearrow small{font-size:9px;color:#7C8A83;font-weight:800;letter-spacing:.03em}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="brand"><div class="dot">N</div><div><b>NESTLY</b><small>تنظيف ورعاية حيوانات</small></div></div>
+  <div class="nav"><div class="sec">الإدارة</div><a class="on"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>نظرة عامة</a><a><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأوردرات</a><a><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7"/></svg>المنتجات</a><a><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-8 0v2M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7"/></svg>العملاء</a><a><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-5l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1L9.5 21h5l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg>الإعدادات</a></div>
+  <div class="me"><div class="av">م</div><div><b>محمد شعبان</b><small>مدير النظام</small></div></div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><h1>نظرة عامة</h1><div class="sub">اليوم · الأربعاء 16 ديسمبر 2026</div></div>
+    <div class="tools"><div class="chipbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>آخر 14 يوم</div><div class="chipbox dark"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>أوردر جديد</div></div>
+  </div>
+  <div class="kpis"><div class="kpi"><div class="k"><span>مبيعات اليوم</span></div><div class="v">8,450 <em>ج.م</em></div><div class="d up"><span dir="ltr" style="display:inline-block">+12.4%</span> مقارنة بأمس</div></div><div class="kpi"><div class="k"><span>مبيعات الشهر</span></div><div class="v">214,900 <em>ج.م</em></div><div class="d up"><span dir="ltr" style="display:inline-block">+8.1%</span> مقارنة بالشهر الماضي</div></div><div class="kpi"><div class="k"><span>عدد الأوردرات</span></div><div class="v">37 <em>أوردر</em></div><div class="d up"><span dir="ltr" style="display:inline-block">+5 </span> أوردرات اليوم</div></div><div class="kpi"><div class="k"><span>متوسط السلة</span></div><div class="v">1,540 <em>ج.م</em></div><div class="d down"><span dir="ltr" style="display:inline-block">-2.3%</span> مقارنة بالأسبوع الماضي</div></div></div>
+  <div class="row">
+    <div class="card">
+      <div class="hd"><h3>المبيعات · آخر 14 يوم</h3><span>إجمالي 96,300 ج.م</span></div>
+      <svg viewBox="0 0 560 150" width="100%" height="150" preserveAspectRatio="none" style="display:block">
+  <defs><linearGradient id="g12795B" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#12795B" stop-opacity=".22"/><stop offset="1" stop-color="#12795B" stop-opacity="0"/>
+  </linearGradient></defs>
+  <polygon points="5,150 5.0,142.0 47.3,121.0 89.6,133.0 131.9,97.0 174.2,107.5 216.5,80.5 258.8,91.0 301.2,67.0 343.5,77.5 385.8,55.0 428.1,64.0 470.4,37.0 512.7,50.5 555.0,22.0 555,150" fill="url(#g12795B)"/>
+  <polyline points="5.0,142.0 47.3,121.0 89.6,133.0 131.9,97.0 174.2,107.5 216.5,80.5 258.8,91.0 301.2,67.0 343.5,77.5 385.8,55.0 428.1,64.0 470.4,37.0 512.7,50.5 555.0,22.0" fill="none" stroke="#12795B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="555.0" cy="22.0" r="2.6" fill="#fff" stroke="#12795B" stroke-width="1.8"/>
+</svg>
+      <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#7C8A83;font-weight:800;margin-top:8px">
+        <span>3 ديسمبر</span><span>6 ديسمبر</span><span>9 ديسمبر</span><span>12 ديسمبر</span><span>16 ديسمبر</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hd"><h3>مخزون منخفض</h3><span>5 منتجات</span></div>
+      <div class="low"><div class="it"><div class="bar"><div class="nm">منظف أرضيات 5 لتر</div><div class="track"><div class="fill lowq" style="width:38%"></div><i class="mark"></i></div></div><div class="q">3 عبوة</div></div><div class="it"><div class="bar"><div class="nm">شامبو حيوانات لطيف</div><div class="track"><div class="fill lowq" style="width:38%"></div><i class="mark"></i></div></div><div class="q">6 عبوة</div></div><div class="it"><div class="bar"><div class="nm">أكياس نفايات 60 لتر</div><div class="track"><div class="fill" style="width:60%"></div><i class="mark"></i></div></div><div class="q">12 رول</div></div><div class="it"><div class="bar"><div class="nm">معطر جو لافندر</div><div class="track"><div class="fill" style="width:67%"></div><i class="mark"></i></div></div><div class="q">8 عبوة</div></div><div class="it"><div class="bar"><div class="nm">فرشاة تنظيف ناعمة</div><div class="track"><div class="fill lowq" style="width:40%"></div><i class="mark"></i></div></div><div class="q">4 قطعة</div></div></div>
+    </div>
+  </div>
+  <div class="card" style="flex:1">
+    <div class="hd"><h3>آخر الأوردرات</h3><span>عرض الكل ›</span></div>
+    <table><thead><tr><th>رقم الأوردر</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+    <tbody><tr><td class="n">NV-2481</td><td>منة حسن</td><td>16 ديسمبر 2026</td><td class="n">1,790 ج.م</td><td><span class="badge b-run">قيد التنفيذ</span></td></tr><tr><td class="n">NV-2480</td><td>أحمد سامي</td><td>16 ديسمبر 2026</td><td class="n">2,340 ج.م</td><td><span class="badge b-ok">مكتمل</span></td></tr><tr><td class="n">NV-2479</td><td>سلمى فؤاد</td><td>15 ديسمبر 2026</td><td class="n">650 ج.م</td><td><span class="badge b-ok">مكتمل</span></td></tr><tr><td class="n">NV-2478</td><td>كريم الشاذلي</td><td>15 ديسمبر 2026</td><td class="n">1,290 ج.م</td><td><span class="badge b-wait">بانتظار الدفع</span></td></tr><tr><td class="n">NV-2477</td><td>دينا عادل</td><td>15 ديسمبر 2026</td><td class="n">890 ج.م</td><td><span class="badge b-ok">مكتمل</span></td></tr><tr><td class="n">NV-2476</td><td>مصطفى نبيل</td><td>14 ديسمبر 2026</td><td class="n">3,120 ج.م</td><td><span class="badge b-can">ملغي</span></td></tr><tr><td class="n">NV-2475</td><td>هدى رمضان</td><td>14 ديسمبر 2026</td><td class="n">1,540 ج.م</td><td><span class="badge b-ok">مكتمل</span></td></tr></tbody></table>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:9px;border-top:1px solid #EFEBE1;font-size:10.5px;color:#7C8A83;font-weight:800">
+      <span>عرض 1–7 من 37</span><span>كل الأوردرات ‹</span>
+    </div>
+  </div>
+</main></div><div class="app">
+<aside class="side">
+  <div class="brand"><div class="dot">N</div><div><b>NESTLY</b><small>تنظيف ورعاية حيوانات</small></div></div>
+  <div class="nav"><div class="sec">الإدارة</div><a><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>نظرة عامة</a><a class="on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأوردرات</a><a><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7"/></svg>المنتجات</a><a><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-8 0v2M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7"/></svg>العملاء</a><a><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-5l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1L9.5 21h5l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg>الإعدادات</a></div>
+  <div class="me"><div class="av">م</div><div><b>محمد شعبان</b><small>مدير النظام</small></div></div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><h1>الأوردرات</h1><div class="sub">37 أوردر · ديسمبر 2026</div></div>
+    <div class="tools"><div class="chipbox">تصدير CSV</div><div class="chipbox dark"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>أوردر جديد</div></div>
+  </div>
+  <div class="obar">
+    <div class="search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>ابحث برقم الأوردر أو اسم العميل أو الموبايل…</div>
+    <div class="tab on">الكل<b>37</b></div><div class="tab">مكتمل<b>21</b></div><div class="tab">قيد التنفيذ<b>9</b></div><div class="tab">بانتظار الدفع<b>5</b></div><div class="tab">ملغي<b>2</b></div>
+    <div class="tab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg>فلتر</div>
+  </div>
+  <div class="olist">
+    <div class="card">
+      <table><thead><tr><th>رقم الأوردر</th><th>العميل</th><th>المصدر</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead>
+      <tbody><tr><td class="n">NV-2481</td><td>منة حسن</td><td><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></td><td>16 ديسمبر 2026</td><td class="n">1,790 ج.م</td><td><span class="badge b-run">قيد التنفيذ</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2480</td><td>أحمد سامي</td><td><span class="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.9 3.3 2.9 13.9 0 17.2M12 3.4c-2.9 3.3-2.9 13.9 0 17.2"/></svg>الموقع</span></td><td>16 ديسمبر 2026</td><td class="n">2,340 ج.م</td><td><span class="badge b-ok">مكتمل</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2479</td><td>سلمى فؤاد</td><td><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></td><td>15 ديسمبر 2026</td><td class="n">650 ج.م</td><td><span class="badge b-ok">مكتمل</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2478</td><td>كريم الشاذلي</td><td><span class="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.9 3.3 2.9 13.9 0 17.2M12 3.4c-2.9 3.3-2.9 13.9 0 17.2"/></svg>الموقع</span></td><td>15 ديسمبر 2026</td><td class="n">1,290 ج.م</td><td><span class="badge b-wait">بانتظار الدفع</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2477</td><td>دينا عادل</td><td><span class="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.9 3.3 2.9 13.9 0 17.2M12 3.4c-2.9 3.3-2.9 13.9 0 17.2"/></svg>الموقع</span></td><td>15 ديسمبر 2026</td><td class="n">890 ج.م</td><td><span class="badge b-ok">مكتمل</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2476</td><td>مصطفى نبيل</td><td><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></td><td>14 ديسمبر 2026</td><td class="n">3,120 ج.م</td><td><span class="badge b-can">ملغي</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2475</td><td>هدى رمضان</td><td><span class="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.9 3.3 2.9 13.9 0 17.2M12 3.4c-2.9 3.3-2.9 13.9 0 17.2"/></svg>الموقع</span></td><td>14 ديسمبر 2026</td><td class="n">1,540 ج.م</td><td><span class="badge b-ok">مكتمل</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2474</td><td>مريم صابر</td><td><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></td><td>14 ديسمبر 2026</td><td class="n">2,180 ج.م</td><td><span class="badge b-run">قيد التنفيذ</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2473</td><td>عمر خالد</td><td><span class="src"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.9 3.3 2.9 13.9 0 17.2M12 3.4c-2.9 3.3-2.9 13.9 0 17.2"/></svg>الموقع</span></td><td>13 ديسمبر 2026</td><td class="n">1,120 ج.م</td><td><span class="badge b-ok">مكتمل</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr><tr><td class="n">NV-2472</td><td>ياسمين فتحي</td><td><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></td><td>13 ديسمبر 2026</td><td class="n">980 ج.م</td><td><span class="badge b-wait">بانتظار الدفع</span></td><td style="color:#9AA0A6;font-weight:800">‹</td></tr></tbody></table>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #EFEBE1;font-size:10.5px;color:#7C8A83;font-weight:800">
+        <span>عرض 1–10 من 37</span><span>‹ السابق · التالي ›</span>
+      </div>
+    </div>
+    <div class="drawer">
+      <div class="dh"><b>NV-2481</b><span class="badge b-run">قيد التنفيذ</span></div>
+      <div>
+        <div class="kv"><span>العميل</span><b>منة حسن</b></div>
+        <div class="kv"><span>الموبايل</span><b>+20 100 442 7719</b></div>
+        <div class="kv"><span>التاريخ</span><b>16 ديسمبر 2026 · 9:00 ص</b></div>
+        <div class="kv"><span>العنوان</span><b style="max-width:190px;text-align:left">14 شارع النيل، شقة 7ب، المعادي</b></div>
+        <div class="kv"><span>الدفع</span><b>الدفع بعد الخدمة · كاش</b></div>
+        <div class="kv" style="border-bottom:0"><span>المصدر</span><b><span class="src"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.7 7.4L3.5 20.5l1.6-4.7A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.6 2 2 3.4 4 4l1-1.2 1.6.9"/></svg>واتساب</span></b></div>
+      </div>
+      <div class="items"><div class="ir"><span>تنظيف عميق · 2 غرفة × 2</span><b>1,790 ج.م</b></div><div class="ir"><span>مستلزمات إيكو × 1</span><b>0 ج.م</b></div><div class="ir"><span>رعاية قطة · زيارة × 1</span><b>0 ج.م</b></div></div>
+      <div class="note">القطة بيلا في البيت — نستخدم طقم بدون عطر ونقفل الأبواب.</div>
+      <div style="display:flex;flex-direction:column;gap:0;margin-top:2px">
+        <div style="display:flex;gap:9px;align-items:flex-start"><span style="width:7px;height:7px;border-radius:999px;background:#12795B;margin-top:4px;flex:0 0 auto"></span><div style="font-size:10.5px;font-weight:800">تم إنشاء الأوردر <span style="color:#7C8A83;font-weight:700">· 16 ديسمبر 8:12</span></div></div>
+        <div style="width:1px;height:14px;background:#E2DED2;margin-right:3px"></div>
+        <div style="display:flex;gap:9px;align-items:flex-start"><span style="width:7px;height:7px;border-radius:999px;background:#12795B;margin-top:4px;flex:0 0 auto"></span><div style="font-size:10.5px;font-weight:800">تم التأكيد والدفع <span style="color:#7C8A83;font-weight:700">· 16 ديسمبر 8:20</span></div></div>
+        <div style="width:1px;height:14px;background:#E2DED2;margin-right:3px"></div>
+        <div style="display:flex;gap:9px;align-items:flex-start"><span style="width:7px;height:7px;border-radius:999px;background:#E2DED2;margin-top:4px;flex:0 0 auto"></span><div style="font-size:10.5px;font-weight:800;color:#7C8A83">الفريق في الطريق <span style="font-weight:700">· متوقع 9:05</span></div></div>
+      </div>
+      <div class="tot"><span style="font-size:11px;font-weight:800;color:#7C8A83">الإجمالي</span><b>1,790 ج.م</b></div>
+    </div>
+  </div>
+</main></div><div class="app">
+<aside class="side">
+  <div class="brand"><div class="dot">N</div><div><b>NESTLY</b><small>تنظيف ورعاية حيوانات</small></div></div>
+  <div class="nav"><div class="sec">الإدارة</div><a><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>نظرة عامة</a><a><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأوردرات</a><a class="on"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7"/></svg>المنتجات</a><a><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-8 0v2M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7"/></svg>العملاء</a><a><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-5l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1L9.5 21h5l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg>الإعدادات</a></div>
+  <div class="me"><div class="av">م</div><div><b>محمد شعبان</b><small>مدير النظام</small></div></div>
+</aside>
+<main class="main">
+  <div class="screenhead">
+    <div><h1>إضافة منتج جديد</h1><div class="sub" style="font-size:11px;color:#7C8A83;margin-top:5px;font-weight:700">المنتجات · منتج جديد · مسودة</div></div>
+    <div class="tools"><div class="btn gh">إلغاء</div><div class="btn">حفظ كمسودة</div><div class="btn pri"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7"/></svg>نشر</div></div>
+  </div>
+  <div class="cols">
+    <div class="form">
+      <div class="fc">
+        <div class="fh"><h3>صور المنتج</h3><span>أول صورة هي الصورة الرئيسية — اسحب لإعادة الترتيب</span></div>
+        <div class="ups"><div class="upslot main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg><span>الصورة الرئيسية</span><div class="rt">رئيسية</div></div><div class="upslot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>إضافة</span></div><div class="upslot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>إضافة</span></div><div class="upslot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>إضافة</span></div></div>
+      </div>
+      <div class="fc">
+        <div class="fh"><h3>بيانات المنتج</h3><span>اللي عليه علامة * مطلوب</span></div>
+        <div class="fld"><label>اسم المنتج *</label><div class="inp fcs">منظف أرضيات 5 لتر · لافندر</div></div>
+        <div class="fld" style="margin-top:10px"><label>الوصف</label><div class="inp ta">منظف مركّز للأرضيات والسيراميك، بريحة اللافندر، آمن على الحيوانات الأليفة، يكفي 25 غسلة…</div></div>
+        <div class="g2" style="margin-top:10px">
+          <div class="fld"><label>القسم *</label><div class="inp">تنظيف المنزل<span class="car">▾</span></div></div>
+          <div class="fld"><label>المقاسات</label><div class="pills" style="padding-top:4px"><div class="pill">500 مل</div><div class="pill">1 لتر</div><div class="pill on">5 لتر</div></div></div>
+        </div>
+        <div class="g3" style="margin-top:10px">
+          <div class="fld"><label>السعر (ج.م) *</label><div class="inp"><span dir="ltr">220</span></div></div>
+          <div class="fld"><label>السعر قبل الخصم</label><div class="inp" style="color:#A2A8AC">280</div></div>
+          <div class="fld"><label>SKU *</label><div class="inp"><span dir="ltr">NV-CLN-5L</span></div></div>
+        </div>
+        <div class="g2" style="margin-top:10px">
+          <div class="fld"><label>المخزون *</label><div class="inp">48 <span style="color:#7C8A83;font-weight:800;font-size:10px">عبوة</span></div></div>
+          <div class="fld"><label>&nbsp;</label><div class="inp" style="border-style:dashed;color:#7C8A83;font-size:10px">بيظهر على الموقع فورًا بعد النشر</div></div>
+        </div>
+      </div>
+      <div class="fc" style="flex:1">
+        <div class="fh"><h3>خصم مجدول / موسم</h3><div style="display:flex;align-items:center;gap:8px"><span>بيتفعّل ويقف لوحده في المواعيد دي</span><div class="sw"><i></i></div></div></div>
+        <div class="g3">
+          <div class="fld"><label>من تاريخ</label><div class="inp">20 ديسمبر 2026<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="opacity:.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
+          <div class="fld"><label>إلى تاريخ</label><div class="inp">5 يناير 2027<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="opacity:.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
+          <div class="fld"><label>نسبة الخصم %</label><div class="inp"><span dir="ltr">20%</span></div></div>
+        </div>
+        <div class="strip"><div class="sl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>خصم الشتاء · 20% · 20 ديسمبر ← 5 يناير 2027</div><span class="badge b-run">مجدول</span></div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="fc" style="padding:0;overflow:hidden">
+        <div style="padding:11px 15px 0;display:flex;align-items:center;justify-content:space-between"><h3 style="font-family:'El Messiri',serif;font-size:13.5px;font-weight:700">معاينة الكارت في المتجر</h3><span style="font-size:9.5px;color:#7C8A83;font-weight:800">مباشر</span></div>
+        <div style="padding:10px 13px 13px">
+          <div class="pcard">
+            <div class="im"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg><div class="bd">خصم 20%</div></div>
+            <div class="bdy">
+              <div class="nm">منظف أرضيات 5 لتر</div>
+              <div class="sb">تنظيف المنزل · لافندر</div>
+              <div class="pr"><b>176 ج.م</b><s>220 ج.م</s></div>
+              <div class="cta">أضف للسلة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fh"><h3>جاهز للنشر</h3><span>4 / 4</span></div>
+        <div class="checks"><div class="chk"><i>✓</i>الاسم والوصف مكتملين</div><div class="chk"><i>✓</i>صورة رئيسية مرفوعة</div><div class="chk"><i>✓</i>السعر والمخزون مظبوطين</div><div class="chk"><i>✓</i>الجدولة هتتفعّل 20 ديسمبر</div></div>
+      </div>
+      <div class="note" style="margin-top:auto">الخصم المجدول بيظهر في المتجر كشارة على الكارت، وبيتشال لوحده آخر يوم في المدة — من غير أي تدخل.</div>
+    </div>
+  </div>
+</main></div><div class="app">
+<aside class="side">
+  <div class="brand"><div class="dot">N</div><div><b>NESTLY</b><small>تنظيف ورعاية حيوانات</small></div></div>
+  <div class="nav"><div class="sec">الإدارة</div><a><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>نظرة عامة</a><a><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأوردرات</a><a class="on"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7"/></svg>المنتجات</a><a><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-8 0v2M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7"/></svg>العملاء</a><a><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.5 3h-5l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1L9.5 21h5l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg>الإعدادات</a></div>
+  <div class="me"><div class="av">م</div><div><b>محمد شعبان</b><small>مدير النظام</small></div></div>
+</aside>
+<main class="main">
+  <div class="screenhead">
+    <div><h1>سلة المحذوفات</h1><div class="sub" style="font-size:11px;color:#7C8A83;margin-top:5px;font-weight:700">المنتج بيفضل 30 يوم قبل الحذف النهائي — تقدر ترجّعه في أي وقت</div></div>
+    <div class="tools"><div class="btn gh">تفريغ السلة</div><div class="btn pri"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع الكل</div></div>
+  </div>
+  <div class="counters">
+    <div class="cn"><div><div class="lb">في السلة</div><div class="vl">6 <em>منتج</em></div></div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg></div></div>
+    <div class="cn"><div><div class="lb">تم استرجاعها</div><div class="vl">3 <em>منتج</em></div></div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg></div></div>
+    <div class="cn"><div><div class="lb">حذف نهائي · آخر 7 أيام</div><div class="vl">2 <em>منتج</em></div></div><div class="ic rd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+  </div>
+  <div class="card">
+    <div class="hd"><h3>اللي في السلة</h3><span>بيتم الحذف النهائي تلقائيًا بعد 30 يوم</span></div>
+    <table><thead><tr><th>المنتج</th><th>القسم</th><th>تاريخ الحذف</th><th>المتبقي قبل الحذف النهائي</th><th></th></tr></thead>
+    <tbody><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>بخاخ زجاج 750 مل</b><small dir="ltr">NV-GLS-750</small></div></div></td>
+        <td style="color:#7C8A83">تنظيف المنزل</td>
+        <td>14 ديسمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:93%"></i></div>باقي 28 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>فرشاة سيراميك</b><small dir="ltr">NV-BRS-01</small></div></div></td>
+        <td style="color:#7C8A83">أدوات التنظيف</td>
+        <td>12 ديسمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:87%"></i></div>باقي 26 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>شامبو حيوانات 500 مل</b><small dir="ltr">NV-PET-500</small></div></div></td>
+        <td style="color:#7C8A83">رعاية حيوانات</td>
+        <td>10 ديسمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:80%"></i></div>باقي 24 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>معطر جو ياسمين</b><small dir="ltr">NV-AIR-JAS</small></div></div></td>
+        <td style="color:#7C8A83">معطرات</td>
+        <td>6 ديسمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:67%"></i></div>باقي 20 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>ممسحة ميكروفايبر</b><small dir="ltr">NV-MOP-MF</small></div></div></td>
+        <td style="color:#7C8A83">أدوات التنظيف</td>
+        <td>2 ديسمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:53%"></i></div>باقي 16 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr><tr>
+        <td><div class="pnm"><div class="thumb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><div class="t"><b>صابون سائل 1 لتر</b><small dir="ltr">NV-SOP-1L</small></div></div></td>
+        <td style="color:#7C8A83">تنظيف المنزل</td>
+        <td>28 نوفمبر 2026</td>
+        <td><div class="left"><div class="tr"><i class="" style="width:40%"></i></div>باقي 12 يوم</div></td>
+        <td><div class="act"><div class="abtn rest"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 118 8"/><path d="M4 20v-5h5"/></svg>استرجاع</div><div class="abtn dl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>حذف نهائي</div></div></td>
+      </tr></tbody></table>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #EFEBE1;font-size:10.5px;color:#7C8A83;font-weight:800">
+      <span>عرض 1–6 من 6 منتج</span><span>الاحتفاظ 30 يوم · الحذف النهائي مفيش رجوع فيه</span>
+    </div>
+  </div>
+  <div class="g2b">
+    <div class="card"><div class="hd"><h3>قريب من الحذف النهائي</h3><span>الأقرب أولاً</span></div><div class="nearrow"><div><b>صابون سائل 1 لتر</b><small dir="ltr">NV-SOP-1L</small></div><div style="display:flex;align-items:center;gap:9px"><span style="font-size:10px;font-weight:800;color:#7C8A83">باقي 12 يوم</span><div class="abtn rest" style="height:26px">استرجاع</div></div></div><div class="nearrow"><div><b>ممسحة ميكروفايبر</b><small dir="ltr">NV-MOP-MF</small></div><div style="display:flex;align-items:center;gap:9px"><span style="font-size:10px;font-weight:800;color:#7C8A83">باقي 16 يوم</span><div class="abtn rest" style="height:26px">استرجاع</div></div></div><div style="font-size:10px;font-weight:800;color:#7C8A83;margin-top:auto;padding-top:9px;border-top:1px dashed #E2DED2">بيتبعت تنبيه للمدير قبل الحذف النهائي بـ 3 أيام، وبعدها الحذف مفيش رجوع فيه.</div></div>
+    <div class="card"><div class="hd"><h3>إعدادات الاحتفاظ</h3><span>تلقائي</span></div><div class="kv"><span>مدة الاحتفاظ في السلة</span><b>30 يوم</b></div><div class="kv"><span>تنبيه قبل الحذف النهائي</span><b>3 أيام قبلها · مفعّل</b></div><div class="kv"><span>نسخة احتياطية قبل الحذف</span><b>مفعّلة · أسبوعية</b></div><div class="kv"><span>سجل العمليات</span><b>12 حركة · آخر 7 أيام</b></div><div class="kv" style="border-bottom:0"><span>مين يقدر يحذف نهائي</span><b>مدير النظام فقط</b></div></div>
+  </div>
+</main></div></body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NESTLY — desktop</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--cream)}
+.wrap{width:1440px;height:900px;position:relative;overflow:hidden}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid var(--line)}
+.nav .logo{font-size:24px}
+.nav .links{display:flex;gap:30px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.nav .links span.on{color:var(--green)}
+.nav .right{display:flex;align-items:center;gap:14px}
+.nav .phone{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
+.nav .phone svg{width:15px;height:15px;stroke:var(--green);fill:none;stroke-width:1.8}
+.nav .btnn{height:44px;padding:0 22px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;font-size:13px;font-weight:800}
+.nav .lang2{height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
+.hero{display:flex;gap:56px;padding:44px 64px 0}
+.hero .l{width:560px;flex:0 0 auto}
+.hero .eyebrow{font-size:11px;letter-spacing:.18em}
+.hero h1{font-family:'Bricolage Grotesque','El Messiri',sans-serif;font-weight:800;font-size:66px;line-height:.98;letter-spacing:-.04em;margin-top:18px}
+.hero p{font-size:15.5px;line-height:1.62;color:#41564E;margin-top:20px;max-width:470px}
+.hero .cta{display:flex;gap:12px;margin-top:28px}
+.hero .cta .btn{height:54px;padding:0 26px;border-radius:16px;font-size:14.5px}
+.trust{display:flex;align-items:center;gap:26px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.trust .t1{display:flex;align-items:center;gap:9px}
+.trust .avs{display:flex}
+.trust .avs span{width:26px;height:26px;border-radius:999px;border:2px solid var(--cream);margin-left:-8px}
+.trust .avs span:first-child{margin-left:0;background:linear-gradient(135deg,#F0A35E,#D97B3C)}
+.trust .avs span:nth-child(2){background:linear-gradient(135deg,#8FD3B4,#2E8B6B)}
+.trust .avs span:nth-child(3){background:linear-gradient(135deg,#B9C7E8,#6E82B8)}
+.trust b{font-size:13.5px}
+.trust small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+.trust .div{width:1px;height:34px;background:var(--line)}
+.hero .r{flex:1;position:relative}
+.hero .r .ph{height:402px;border-radius:30px;overflow:hidden}
+.hero .r .ph img{width:100%;height:100%;object-fit:cover}
+.fcard{position:absolute;background:rgba(255,255,255,.96);border-radius:18px;box-shadow:0 18px 40px rgba(13,42,34,.16);padding:13px 15px}
+.fcard.a{left:-26px;bottom:64px;display:flex;align-items:center;gap:11px}
+.fcard.a .ic{width:36px;height:36px;border-radius:999px;background:var(--mint2);display:flex;align-items:center;justify-content:center}
+.fcard.a .ic svg{width:17px;height:17px;stroke:var(--green);fill:none;stroke-width:2}
+.fcard.a b{font-size:12.5px;display:block}
+.fcard.a small{font-size:10.5px;color:var(--muted);font-weight:700}
+.fcard.b{right:22px;top:34px;display:flex;align-items:center;gap:9px}
+.fcard.b .dot{width:8px;height:8px;border-radius:999px;background:#22C55E}
+.fcard.b b{font-size:12px}
+.band{display:flex;gap:14px;padding:24px 64px 0}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;align-items:baseline;gap:10px}
+.stat .n{font-family:'Bricolage Grotesque','El Messiri',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.03em}
+.stat .k{font-size:12px;font-weight:700;color:var(--muted)}
+.svcs{display:flex;gap:14px;padding:18px 64px 0}
+.sv{flex:1;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;gap:12px;padding:10px}
+.sv .ph{width:74px;height:74px;border-radius:14px;overflow:hidden;flex:0 0 auto}
+.sv .ph img{width:100%;height:100%;object-fit:cover}
+.sv h4{font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
+.sv .m{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px}
+.sv .p{font-size:12px;font-weight:800;color:var(--green);margin-top:7px}
+.fabd{position:absolute;right:34px;bottom:30px;width:58px;height:58px;border-radius:999px;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(37,211,102,.4)}
+.fabd svg{width:29px;height:29px;fill:#fff}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <div style="display:flex;align-items:center;gap:44px">
+      <div class="logo"><span class="dot"></span>NESTLY</div>
+      <div class="links"><span class="on">Home cleaning</span><span>Pet care</span><span>Pricing</span><span>Before &amp; after</span><span>About</span></div>
+    </div>
+    <div class="right">
+      <div class="lang2"><span style="color:var(--green)">EN</span><span style="color:#A9B8B0">ع</span></div>
+      <div class="phone"><svg viewBox="0 0 24 24"><path d="M4 5c0 8 7 15 15 15l2-3-4-3-2 2c-2-1-4-3-5-5l2-2-3-4z"/></svg>+20 100 555 8899</div>
+      <div class="btnn">Book a clean</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="l">
+      <div class="eyebrow">Home &amp; pet care · Since 2014</div>
+      <h1>A spotless home.<br>A very happy pet.</h1>
+      <p>One trusted team for the whole house: vetted cleaners, insured crews, and groomers who come to you. Flat rates, same-week booking, and a free re-clean if anything is missed.</p>
+      <div class="cta">
+        <div class="btn btn-green">Book a clean</div>
+        <div class="btn btn-ghost">Pet care &amp; grooming</div>
+      </div>
+      <div class="trust">
+        <div class="t1"><div class="avs"><span></span><span></span><span></span></div>
+          <div><b>4.9 / 5</b><small>2,480 homes served</small></div></div>
+        <div class="div"></div>
+        <div><b style="font-size:13.5px">Insured &amp; vetted</b><small>Background-checked pros</small></div>
+        <div class="div"></div>
+        <div><b style="font-size:13.5px">48h promise</b><small>Free re-clean</small></div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="ph"><img src="assets/hero-living.jpg" alt=""></div>
+      <div class="fcard a"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div><b>Next available: tomorrow, 9:00</b><small>3 crews in your area</small></div></div>
+      <div class="fcard b"><span class="dot"></span><b>Same crew, every visit</b></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="stat"><div class="n">12,400</div><div class="k">rooms cleaned this year</div></div>
+    <div class="stat"><div class="n">98%</div><div class="k">keep the same crew</div></div>
+    <div class="stat"><div class="n">1,180</div><div class="k">pets groomed monthly</div></div>
+    <div class="stat"><div class="n">4.9</div><div class="k">average rating</div></div>
+  </div>
+
+  <div class="svcs">
+    <div class="sv"><div class="ph"><img src="assets/apron-mop.jpg" alt=""></div>
+      <div><h4>Standard home clean</h4><div class="m">2–3 hrs · 2 bed</div><div class="p">from EGP 890</div></div></div>
+    <div class="sv"><div class="ph"><img src="assets/kitchen-clean.jpg" alt=""></div>
+      <div><h4>Deep clean</h4><div class="m">4–6 hrs · appliances</div><div class="p">from EGP 1,790</div></div></div>
+    <div class="sv"><div class="ph"><img src="assets/dog-salon.jpg" alt=""></div>
+      <div><h4>Spa grooming</h4><div class="m">90 min · all breeds</div><div class="p">from EGP 650</div></div></div>
+    <div class="sv"><div class="ph"><img src="assets/crew.jpg" alt=""></div>
+      <div><h4>Office &amp; studio</h4><div class="m">after-hours crews</div><div class="p">from EGP 90 / m²</div></div></div>
+  </div>
+
+
+  <div style="display:flex;align-items:center;gap:22px;padding:20px 64px 16px">
+    <div style="width:330px;flex:0 0 auto">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--green);text-transform:uppercase">Before &amp; after</div>
+      <div style="font-family:'Bricolage Grotesque','El Messiri',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.03em;margin-top:7px;line-height:1.1">Real jobs, this month.</div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:6px">Every photo is from a NESTLY visit.</div>
+    </div>
+    <div style="flex:1;display:flex;gap:10px">
+      <div style="flex:1;height:78px;border-radius:16px;overflow:hidden;position:relative">
+        <img src="assets/messy-kitchen.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+        <div style="position:absolute;left:9px;top:9px;background:rgba(13,42,34,.82);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:999px">BEFORE</div></div>
+      <div style="flex:1;height:78px;border-radius:16px;overflow:hidden;position:relative">
+        <img src="assets/kitchen-clean.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+        <div style="position:absolute;left:9px;top:9px;background:#fff;color:var(--ink);font-size:8.5px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:999px">AFTER</div></div>
+      <div style="flex:1;height:78px;border-radius:16px;overflow:hidden;position:relative">
+        <img src="assets/dog-bath.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+        <div style="position:absolute;left:9px;top:9px;background:rgba(13,42,34,.82);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:999px">BEFORE</div></div>
+      <div style="flex:1;height:78px;border-radius:16px;overflow:hidden;position:relative">
+        <img src="assets/dog-trim.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+        <div style="position:absolute;left:9px;top:9px;background:#fff;color:var(--ink);font-size:8.5px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:999px">AFTER</div></div>
+    </div>
+  </div>
+
+  <div class="fabd"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2c1.8 1 3.9 1.6 6.1 1.6h.2C24.6 28.6 30 23.2 30 16.6 30 9.9 24.6 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.6 1.2 1.2-4.5-.3-.4A11.9 11.9 0 014.5 16C4.5 9.6 9.7 5 16 5c6.4 0 11.5 4.6 11.5 11 0 6.1-5.1 10.3-11.5 10.3z"/><path d="M12.3 10.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.6 4.1 2.3.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.1 0-.3 0-.4l-.7-1.8z"/></svg></div>
+</div>
+</body></html>
